@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="ur" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#ffe8f0">
+<title>A Little Morning Mystery 🌷</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Noto+Nastaliq+Urdu:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,600;0,700;1,600&display=swap');
+:root{--pink:#e77d9f;--deep:#a94770;--ink:#754b5a;--paper:#fffaf9}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;color:var(--ink);font-family:'Noto Nastaliq Urdu','DM Sans',sans-serif;background:radial-gradient(circle at 10% 10%,#fff 0,transparent 30%),radial-gradient(circle at 90% 80%,#ffd5e3 0,transparent 32%),linear-gradient(135deg,#ffedf3,#fff7ef 55%,#fce4ef);overflow-x:hidden}
+button{font:inherit}
+.ambient{position:fixed;width:260px;height:260px;border-radius:50%;filter:blur(65px);opacity:.35;pointer-events:none;z-index:0;background:#ffb8d0}
+.a1{top:-100px;left:-100px}.a2{right:-120px;bottom:-100px;background:#ffe0a8}
+.petal-layer{position:fixed;inset:0;overflow:hidden;pointer-events:none;z-index:0}
+.petal{position:absolute;top:-30px;color:#e88eaa;opacity:.55;animation:fall linear forwards}
+@keyframes fall{to{transform:translate(var(--drift),110vh) rotate(500deg);opacity:.05}}
+@keyframes pop{from{opacity:0;transform:translateY(18px) scale(.98)}to{opacity:1;transform:none}}
+@keyframes glow{50%{box-shadow:0 0 28px #f4a7c366}}
+.wrap{width:min(760px,92%);margin:auto;position:relative;z-index:1;padding-bottom:35px}
+header{display:flex;justify-content:space-between;align-items:center;padding:18px 0;gap:10px}
+.brand{color:var(--deep);font-weight:700;font-size:1rem}
+.music{border:1px solid #edc4d2;border-radius:30px;background:#ffffffb8;color:var(--deep);padding:8px 13px;font-size:.82rem;cursor:pointer}
+.progress{height:5px;background:#f5d8e2;border-radius:20px;overflow:hidden;margin:4px 0 20px;direction:ltr}
+.progress span{display:block;height:100%;width:20%;background:linear-gradient(90deg,#ed9ab4,#c85d86);border-radius:20px;transition:width .4s}
+.screen{display:none;animation:pop .45s ease both}
+.screen.active{display:block}
+.panel{background:#ffffffb8;border:1px solid #fff;border-radius:28px;padding:clamp(22px,5vw,42px);box-shadow:0 18px 55px #a94d7019;text-align:center;backdrop-filter:blur(8px)}
+.kicker{color:#bd7890;font-size:.78rem;letter-spacing:.08em;margin:0 0 12px}
+h1,h2{color:#b95079;margin:0 0 14px;line-height:1.45}
+h1{font:700 clamp(2.5rem,9vw,4.4rem)/1.1 'Playfair Display','Noto Nastaliq Urdu',serif;direction:ltr}
+h1 em{color:#e58aa8}
+h2{font-size:clamp(1.35rem,5vw,2rem)}
+p{line-height:2;margin:8px 0;color:#876576}
+.hero-img{width:min(100%,360px);max-height:430px;object-fit:contain;border-radius:20px;margin:12px auto 18px;display:block;box-shadow:0 12px 32px #b65e7e20}
+.ltr{direction:ltr;font-family:'Playfair Display',serif}
+.btn-row{display:flex;justify-content:center;flex-wrap:wrap;gap:10px;margin-top:22px}
+.btn{border:0;border-radius:30px;padding:11px 22px;background:linear-gradient(110deg,#e98eaa,#ca628a);color:white;cursor:pointer;box-shadow:0 7px 18px #ca628a30;transition:.2s;font-weight:600}
+.btn:hover{transform:translateY(-2px)}
+.btn.alt{background:#fff;color:#a95777;border:1px solid #efc5d4;box-shadow:none}
+.answers{display:grid;grid-template-columns:1fr 1fr;gap:11px;margin-top:22px}
+.answer{border:1px solid #f0c7d5;background:#fff9fb;color:#92536c;border-radius:17px;padding:13px 10px;cursor:pointer;line-height:1.7;transition:.2s}
+.answer:hover,.answer:focus{background:#ffe7ef;border-color:#e99ab5;transform:translateY(-2px)}
+.answer.selected{background:#f8dce6;border-color:#d87598;box-shadow:0 0 0 2px #f7cada}
+.result{display:none;margin-top:18px;padding:15px;border-radius:18px;background:#fff0f5;color:#95516e;line-height:2}
+.result.show{display:block;animation:pop .3s ease}
+.big-emoji{font-size:3rem;margin:5px}
+.tiny{font-size:.8rem;color:#ad8292}
+footer{text-align:center;padding:22px 0;color:#a57b89;font-size:.78rem}
+@media(max-width:520px){header{padding:13px 0}.brand{font-size:.82rem}.music{font-size:.73rem;padding:7px 10px}.answers{grid-template-columns:1fr}.panel{border-radius:23px;padding:23px 17px}.hero-img{max-height:48vh}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div class="ambient a1"></div><div class="ambient a2"></div><div class="petal-layer" id="petals"></div>
+<div class="wrap">
+<header><div class="brand">🌷 ایک چھوٹی سی صبح کی شرارت</div><button class="music" id="musicBtn">♫ میوزک چلائیں</button></header>
+<div class="progress"><span id="progress"></span></div>
+
+<section class="screen active" data-step="0">
+ <div class="panel">
+  <p class="kicker">GOOD MORNING • ایک ننھا سا سرپرائز</p>
+  <h1>Good <em>Morning!</em></h1>
+  <img class="hero-img" src="good-morning-artwork.webp" alt="Pastel good morning flowers and teddy bears">
+  <h2>صبح بخیر، پرنسس! 🌸</h2>
+  <p>آج صرف گڈ مارننگ نہیں… ایک چھوٹی سی دلچسپ پوچھ گچھ بھی ہے۔<br>لیکن گھبرانا نہیں، سوالات معصوم ہیں اور تفتیش بہت ہی دوستانہ! 😄</p>
+  <div class="btn-row"><button class="btn" onclick="go(1)">اچھا جی، شروع کریں ✨</button></div>
+  <p class="tiny">اگلے صفحے پر ایک سوال آپ کا انتظار کر رہا ہے…</p>
+ </div>
+</section>
+
+<section class="screen" data-step="1">
+ <div class="panel">
+  <p class="kicker">سوال نمبر 01 • رات کی رپورٹ</p><div class="big-emoji">🌙</div>
+  <h2>اچھا تو جناب… رات کو کیا کیا تھا؟</h2>
+  <p>ہمیں پوری کہانی نہیں چاہیے… بس تھوڑا سا اشارہ کافی ہے! 👀</p>
+  <div class="answers">
+   <button class="answer" onclick="choose(this,'رات کو باتیں کرتے کرتے نیند آ گئی؟')">باتیں کرتے کرتے سو گئی تھی 😴</button>
+   <button class="answer" onclick="choose(this,'خاموشی سے گڈ نائٹ کہہ کر غائب؟')">گڈ نائٹ کہہ کر غائب! 🌚</button>
+   <button class="answer" onclick="choose(this,'بس فون رکھا اور نیند نے فوراً حاضری لگا دی؟')">فون رکھا اور سیدھی نیند! 😂</button>
+   <button class="answer" onclick="choose(this,'رات کا کچھ حصہ ابھی بھی راز ہے؟')">یہ تو راز ہے جناب! 🤫</button>
+  </div>
+  <div class="result" id="r1"></div>
+  <div class="btn-row"><button class="btn alt" onclick="go(0)">واپس</button><button class="btn" onclick="go(2)">اگلا سوال →</button></div>
+ </div>
+</section>
+
+<section class="screen" data-step="2">
+ <div class="panel">
+  <p class="kicker">سوال نمبر 02 • اہم وضاحت</p><div class="big-emoji">💬</div>
+  <h2>اچھا، سونے سے پہلے بتایا تھا یا ایسے ہی سو گئی تھیں؟</h2>
+  <p>کیونکہ اگر بتا کر سوئی تھیں تو آپ باقاعدہ ذمہ دار شہری ہیں… اور اگر نہیں بتایا تو ہماری صبح کی تفتیش ابھی جاری رہے گی! 😄</p>
+  <div class="answers">
+   <button class="answer" onclick="choose(this,'واہ! اجازت نامہ بھی جاری، نیند بھی پوری۔ شاباش! 😄')">بتا کر سوئی تھی ✔️</button>
+   <button class="answer" onclick="choose(this,'اوہو! نیند نے اچانک حملہ کر دیا؟ اچھا بہانہ ہے! 😂')">بس ایسے ہی نیند آ گئی 🙈</button>
+   <button class="answer" onclick="choose(this,'یعنی گڈ نائٹ کا میسج راستے میں ہی رہ گیا؟ 🤭')">بتانا یاد ہی نہیں رہا</button>
+   <button class="answer" onclick="choose(this,'یہ جواب تو مزید سوالات کو دعوت دے رہا ہے! 👀')">اس سوال کا جواب محفوظ ہے 🤫</button>
+  </div>
+  <div class="result" id="r2"></div>
+  <div class="btn-row"><button class="btn alt" onclick="go(1)">واپس</button><button class="btn" onclick="go(3)">اگلا سوال →</button></div>
+ </div>
+</section>
+
+<section class="screen" data-step="3">
+ <div class="panel">
+  <p class="kicker">سوال نمبر 03 • صبح کا موڈ</p><div class="big-emoji">☀️</div>
+  <h2>اور آج صبح آنکھ کیسے کھلی؟</h2>
+  <p>الارم نے جگایا، کسی نے یاد کیا، یا نیند نے خود ہی چھٹی دے دی؟ 😄</p>
+  <div class="answers">
+   <button class="answer" onclick="choose(this,'الارم کی جیت ہو گئی، لیکن نیند نے اپیل ضرور دائر کی ہوگی! ⏰')">الارم کی آواز سے ⏰</button>
+   <button class="answer" onclick="choose(this,'واہ! آج تو سورج سے پہلے حاضری لگ گئی۔ 🌞')">خود ہی جلدی آنکھ کھل گئی</button>
+   <button class="answer" onclick="choose(this,'پانچ منٹ اور والا وعدہ کتنا لمبا چلا؟ 😂')">بس پانچ منٹ اور… پھر اٹھ گئی</button>
+   <button class="answer" onclick="choose(this,'نیند کی ملکہ ابھی بھی آن ڈیوٹی ہے! 👑')">ابھی بھی نیند آ رہی ہے</button>
+  </div>
+  <div class="result" id="r3"></div>
+  <div class="btn-row"><button class="btn alt" onclick="go(2)">واپس</button><button class="btn" onclick="go(4)">آخری صفحہ →</button></div>
+ </div>
+</section>
+
+<section class="screen" data-step="4">
+ <div class="panel">
+  <p class="kicker">آخری صفحہ • آج کی چھوٹی سی خواہش</p><div class="big-emoji">🌷💗</div>
+  <h2>چلیں، اب ایک آخری سوال…</h2>
+  <p>آج اپنے لیے کیا منتخب کریں گی؟</p>
+  <div class="answers">
+   <button class="answer" onclick="finish('آج کا مشن: خوب مسکرانا، اپنے کام اچھے سے کرنا، اور خود کو تھوڑا سا وقت دینا۔ 🌸')">ایک پُرسکون دن 🌸</button>
+   <button class="answer" onclick="finish('آج خوشیوں کی ڈلیوری آپ کے نام! امید ہے دن میں کئی اچھی خبریں ملیں۔ 🎁')">بہت ساری خوشیاں 🎁</button>
+   <button class="answer" onclick="finish('آج کا ٹارگٹ: ایک ایک کام سکون سے، کوئی جلدی نہیں۔ ☕')">اپنے لیے کچھ وقت ☕</button>
+   <button class="answer" onclick="finish('یہ ہوئی نا بات! آج کا دن مسکراہٹوں اور خوبصورت لمحوں کے نام۔ ✨')">بس ایک خوبصورت سرپرائز ✨</button>
+  </div>
+  <div class="result" id="finalResult"></div>
+  <div class="btn-row"><button class="btn alt" onclick="go(3)">واپس</button><button class="btn" onclick="restart()">دوبارہ شروع کریں ↻</button></div>
+  <p class="tiny">یہ چھوٹی سی صبح کی شرارت یہیں ختم ہوتی ہے۔ آپ کا دن بہت اچھا گزرے! 💗</p>
+ </div>
+</section>
+<footer>ایک پیاری سی صبح، چند سوال، اور ڈھیر ساری مسکراہٹیں۔ ✿</footer>
+</div>
+<audio id="music" src="music.mp3" loop preload="none"></audio>
+<script>
+const screens=[...document.querySelectorAll('.screen')];
+const progress=document.getElementById('progress');
+function go(n){screens.forEach((s,i)=>s.classList.toggle('active',i===n));progress.style.width=((n+1)/screens.length*100)+'%';window.scrollTo({top:0,behavior:'smooth'});}
+function choose(btn,message){
+ const group=btn.parentElement;group.querySelectorAll('.answer').forEach(b=>b.classList.remove('selected'));btn.classList.add('selected');
+ const result=group.nextElementSibling;result.textContent=message;result.classList.add('show');
+}
+function finish(message){
+ const r=document.getElementById('finalResult');r.textContent=message;r.classList.add('show');createBurst();
+}
+function restart(){document.querySelectorAll('.result').forEach(r=>{r.classList.remove('show');r.textContent='';});document.querySelectorAll('.answer').forEach(b=>b.classList.remove('selected'));go(0);}
+const music=document.getElementById('music'),musicBtn=document.getElementById('musicBtn');
+musicBtn.addEventListener('click',async()=>{try{if(music.paused){await music.play();musicBtn.textContent='Ⅱ میوزک روکیں';}else{music.pause();musicBtn.textContent='♫ میوزک چلائیں';}}catch(e){alert('اپنی آڈیو فائل music.mp3 کے نام سے اسی فولڈر میں اپلوڈ کریں۔');}});
+const layer=document.getElementById('petals');
+function petal(){const p=document.createElement('span');p.className='petal';p.textContent=Math.random()>.5?'✿':'♡';p.style.left=Math.random()*100+'vw';p.style.fontSize=(12+Math.random()*15)+'px';p.style.setProperty('--drift',(Math.random()*130-65)+'px');p.style.animationDuration=(9+Math.random()*8)+'s';layer.appendChild(p);setTimeout(()=>p.remove(),18000);}
+for(let i=0;i<12;i++)setTimeout(petal,i*400);setInterval(petal,1000);
+function createBurst(){const symbols=['✦','♡','✿','❀'];for(let i=0;i<20;i++){const b=document.createElement('span');b.textContent=symbols[Math.floor(Math.random()*symbols.length)];b.style.cssText=`position:fixed;z-index:5;left:${40+Math.random()*20}%;top:48%;color:#df7e9e;font-size:${15+Math.random()*18}px;pointer-events:none;transition:transform 1.2s,opacity 1.2s`;document.body.appendChild(b);requestAnimationFrame(()=>{b.style.transform=`translate(${Math.random()*300-150}px,${-80-Math.random()*180}px) rotate(180deg)`;b.style.opacity=0;});setTimeout(()=>b.remove(),1300);}}
+</script>
+</body>
+</html>
